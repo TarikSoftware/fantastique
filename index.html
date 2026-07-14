@@ -468,7 +468,11 @@ async function api(path, options = {}) {
     if (!state.serverUrl) {
         throw new Error("Sunucu adresi ayarlanmamış (SERVER_URL sabiti boş).");
     }
-    options.headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+    options.headers = {
+        "Content-Type": "application/json",
+        "ngrok-skip-browser-warning": "true",  // ngrok'un ücretsiz uyarı sayfasını (interstitial) devre dışı bırakır
+        ...(options.headers || {}),
+    };
     if (state.token) options.headers["Authorization"] = "Bearer " + state.token;
     const res = await fetch(state.serverUrl + path, options);
     if (res.status === 401) { logout(); throw new Error("Oturum süresi doldu."); }
