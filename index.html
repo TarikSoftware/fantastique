@@ -591,15 +591,15 @@ function renderPosts(posts, targetId) {
                     <div class="post-author" onclick="showView('profile','${esc(p.user_id)}')">${esc(p.username)}</div>
                     <div class="post-time">${timeAgo(p.created_at)}</div>
                 </div>
-                ${p.is_mine ? `<button class="post-menu" title="Gönderiyi sil" onclick="deletePost(${p.id})">🗑</button>` : ""}
+                ${p.is_mine ? `<button class="post-menu" title="Gönderiyi sil" onclick="deletePost('${p.id}')">🗑</button>` : ""}
             </div>
             <div class="post-content">${esc(p.content)}</div>
             ${p.image_url ? `<img class="post-image" src="${esc(p.image_url)}" alt="" onerror="this.remove()">` : ""}
             <div class="post-actions">
-                <button class="action-btn ${p.liked_by_me ? "liked" : ""}" onclick="toggleLike(${p.id})">
+                <button class="action-btn ${p.liked_by_me ? "liked" : ""}" onclick="toggleLike('${p.id}')">
                     <span class="heart">${p.liked_by_me ? "❤️" : "🤍"}</span> ${p.likes_count}
                 </button>
-                <button class="action-btn" onclick="toggleComments(${p.id})">💬 ${p.comments.length}</button>
+                <button class="action-btn" onclick="toggleComments('${p.id}')">💬 ${p.comments.length}</button>
             </div>
             <div class="comments" id="comments-${p.id}">
                 ${p.comments.map(c => `
@@ -611,8 +611,8 @@ function renderPosts(posts, targetId) {
                     </div>`).join("")}
                 <div class="comment-form">
                     <input type="text" id="comment-input-${p.id}" placeholder="Yorum yaz..."
-                           onkeydown="if(event.key==='Enter')submitComment(${p.id})">
-                    <button class="btn small" onclick="submitComment(${p.id})">Gönder</button>
+                           onkeydown="if(event.key==='Enter')submitComment('${p.id}')">
+                    <button class="btn small" onclick="submitComment('${p.id}')">Gönder</button>
                 </div>
             </div>
         </div>
